@@ -86,9 +86,12 @@ spec:
               value: "{{ .Entry.Metadata.pod_namespace }}/{{ .Entry.Metadata.pod_name }} image update"
             - name: DIUN_NOTIF_NTFY_TEMPLATEBODY
               value: |
-                Pod: {{ .Entry.Metadata.pod_namespace }}/{{ .Entry.Metadata.pod_name }}
+                Namespace: {{ .Entry.Metadata.pod_namespace }}
+                Workload: {{ .Entry.Metadata.workload }}
+                Pod: {{ .Entry.Metadata.pod_name }}
                 Container: {{ .Entry.Metadata.ctn_name }}
                 Image: {{ .Entry.Image }}
+                Status: {{ .Entry.Status }}
           # volumeMounts:
           #   - mountPath: "/data"
           #     name: "data"
