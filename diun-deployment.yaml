@@ -56,7 +56,7 @@ spec:
           args: ["serve"]
           env:
             - name: TZ
-              value: "Europe/Paris"
+              value: "Europe/Madrid"
             - name: LOG_LEVEL
               value: "info"
             - name: LOG_JSON
@@ -87,7 +87,6 @@ spec:
             - name: DIUN_NOTIF_NTFY_TEMPLATEBODY
               value: |
                 Namespace: {{ .Entry.Metadata.pod_namespace }}
-                Workload: {{ .Entry.Metadata.workload }}
                 Pod: {{ .Entry.Metadata.pod_name }}
                 Container: {{ .Entry.Metadata.ctn_name }}
                 Image: {{ .Entry.Image }}
